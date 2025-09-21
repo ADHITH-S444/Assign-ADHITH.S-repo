@@ -53,7 +53,7 @@ app.get('/profile', (req, res) => {
 
     jwt.verify(token, JWT_SECRET, (err, user) => {
         if (err) return res.status(403).json({ message: "Invalid Or Expired Token" });
-        res.json({ message: "Profile information Accessed" });
+        res.json({ message: `Welcome ${user.username}` });
     });
 });
 
